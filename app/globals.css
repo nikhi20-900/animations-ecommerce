@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+    }
+
+    body {
+        @apply bg-background text-text font-sans antialiased overflow-x-hidden;
+        font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    }
+
+    /* Apple-style minimal scrollbar */
+    ::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+}
+
+@layer utilities {
+
+    /* Text utilities */
+    .text-balance {
+        text-wrap: balance;
+    }
+
+    .text-pretty {
+        text-wrap: pretty;
+    }
+
+    /* Glass morphism */
+    .glass {
+        background: rgba(255, 255, 255, 0.04);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-strong {
+        background: rgba(17, 17, 19, 0.85);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .glass-nav {
+        background: rgba(11, 11, 12, 0.72);
+        backdrop-filter: saturate(180%) blur(20px);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Apple gradient text */
+    .text-gradient-orange {
+        background: linear-gradient(135deg, #FF6A00, #FFB800);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    /* Hide scrollbar utility */
+    .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    /* Glow effects */
+    .glow-primary {
+        box-shadow: 0 0 30px rgba(255, 106, 0, 0.25), 0 0 60px rgba(255, 106, 0, 0.1);
+    }
+
+    .glow-white {
+        box-shadow: 0 0 30px rgba(255, 255, 255, 0.08), 0 0 60px rgba(255, 255, 255, 0.04);
+    }
+
+    /* Apple-style section spacing */
+    .section-padding {
+        @apply py-24 md:py-32 lg:py-40;
+    }
+}
+
+/* Aurora Gradient Animations */
+@keyframes aurora-pulse {
+
+    0%,
+    100% {
+        opacity: 0.6;
+        transform: scale(1) translateY(0);
+    }
+
+    50% {
+        opacity: 0.8;
+        transform: scale(1.1) translateY(-20px);
+    }
+}
+
+@keyframes aurora-drift {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.4;
+    }
+
+    33% {
+        transform: translate(30px, -20px) scale(1.05);
+        opacity: 0.6;
+    }
+
+    66% {
+        transform: translate(-20px, 10px) scale(0.95);
+        opacity: 0.5;
+    }
+}
+
+@keyframes aurora-drift-reverse {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.3;
+    }
+
+    33% {
+        transform: translate(-30px, 20px) scale(1.1);
+        opacity: 0.5;
+    }
+
+    66% {
+        transform: translate(20px, -10px) scale(0.9);
+        opacity: 0.4;
+    }
+}
+
+@keyframes gradient-shift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.animate-aurora-pulse {
+    animation: aurora-pulse 8s ease-in-out infinite;
+}
+
+.animate-aurora-drift {
+    animation: aurora-drift 12s ease-in-out infinite;
+}
+
+.animate-aurora-drift-reverse {
+    animation: aurora-drift-reverse 14s ease-in-out infinite;
+}
+
+.animate-gradient-shift {
+    animation: gradient-shift 4s ease-in-out infinite;
+}
