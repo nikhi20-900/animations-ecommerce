@@ -128,7 +128,7 @@ export default function HeroSection() {
                             <motion.img
                                 animate={{ y: [-8, 8, -8] }}
                                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                                src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop"
+                                src="/products/nano_banana_shoe.png"
                                 alt="LUMEN X1 — Flagship"
                                 className="w-[55%] md:w-[45%] h-auto object-contain drop-shadow-[0_40px_80px_rgba(0,0,0,0.7)] -rotate-6"
                             />
@@ -146,7 +146,7 @@ export default function HeroSection() {
                             </div>
                             <div className="text-right">
                                 <p className="text-[10px] uppercase tracking-[0.3em] text-text/40 mb-1">From</p>
-                                <p className="text-xl md:text-2xl font-bold text-primary">$240</p>
+                                <p className="text-xl md:text-2xl font-bold text-primary">₹19,999</p>
                             </div>
                         </div>
                     </div>
@@ -161,7 +161,7 @@ export default function HeroSection() {
                     <div className="glass rounded-2xl p-4 w-44 shadow-xl">
                         <p className="text-[9px] uppercase tracking-widest text-text/40 mb-1.5">New Arrival</p>
                         <p className="text-sm font-semibold text-text">LUMEN ARC</p>
-                        <p className="text-primary font-medium text-sm mt-1">$210</p>
+                        <p className="text-primary font-medium text-sm mt-1">₹17,499</p>
                     </div>
                 </motion.div>
 
@@ -173,7 +173,7 @@ export default function HeroSection() {
                     <div className="glass rounded-2xl p-4 w-44 shadow-xl">
                         <p className="text-[9px] uppercase tracking-widest text-text/40 mb-1.5">Best Seller</p>
                         <p className="text-sm font-semibold text-text">LUMEN VEX</p>
-                        <p className="text-primary font-medium text-sm mt-1">$280</p>
+                        <p className="text-primary font-medium text-sm mt-1">₹23,499</p>
                     </div>
                 </motion.div>
             </motion.div>
