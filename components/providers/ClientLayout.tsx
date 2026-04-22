@@ -9,8 +9,8 @@ import SearchModal from '@/components/layout/SearchModal';
 import BackToTop from '@/components/ui/BackToTop';
 import { CartProvider, useCart } from '@/context/CartContext';
 import { ToastProvider } from '@/context/ToastContext';
-
 import { WishlistProvider } from '@/context/WishlistContext';
+import { AuthProvider } from '@/context/AuthContext';
 
 function LayoutInner({ children }: { children: React.ReactNode }) {
     const { state, openCart, closeCart } = useCart();
@@ -46,12 +46,14 @@ function LayoutInner({ children }: { children: React.ReactNode }) {
 
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
     return (
-        <CartProvider>
-            <WishlistProvider>
-                <ToastProvider>
-                    <LayoutInner>{children}</LayoutInner>
-                </ToastProvider>
-            </WishlistProvider>
-        </CartProvider>
+        <AuthProvider>
+            <CartProvider>
+                <WishlistProvider>
+                    <ToastProvider>
+                        <LayoutInner>{children}</LayoutInner>
+                    </ToastProvider>
+                </WishlistProvider>
+            </CartProvider>
+        </AuthProvider>
     );
 }
