@@ -7,13 +7,27 @@ const ADMIN_ROUTES = ['/admin'];
 const AUTH_ROUTES = ['/login', '/register'];
 
 export async function middleware(request: NextRequest) {
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+    /**
+     * NOTE FOR DEVELOPMENT:
+     * Supabase is intentionally optional during the current LUMEN UI/UX & motion development phase.
+     * If environment variables are missing, bypass Supabase session verification and allow
+     * public frontend pages to render normally without crashing or making network calls.
+     * When real Supabase credentials are provided in .env.local, full route protection is restored.
+     */
+    if (!supabaseUrl || !supabaseAnonKey) {
+        return NextResponse.next({ request });
+    }
+
     let supabaseResponse = NextResponse.next({
         request,
     });
 
     const supabase = createServerClient(
-        process.env.NEXT_PUBLIC_SUPABASE_URL!,
-        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+        supabaseUrl,
+        supabaseAnonKey,
         {
             cookies: {
                 getAll() {

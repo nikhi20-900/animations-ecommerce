@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server';
 export async function GET() {
     try {
         const supabase = await createClient();
+        if (!supabase) return NextResponse.json({ data: [] });
         const { data: { user } } = await supabase.auth.getUser();
         if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
@@ -23,6 +24,7 @@ export async function GET() {
 export async function POST(request: NextRequest) {
     try {
         const supabase = await createClient();
+        if (!supabase) return NextResponse.json({ error: 'Supabase service is unconfigured in development.' }, { status: 503 });
         const { data: { user } } = await supabase.auth.getUser();
         if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 

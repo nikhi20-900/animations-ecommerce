@@ -9,6 +9,9 @@ type VariantInsert = Database['public']['Tables']['product_variants']['Insert'];
 export async function GET(request: NextRequest) {
     try {
         const supabase = await createClient();
+        if (!supabase) {
+            return NextResponse.json({ data: [], count: 0, page: 1, pageSize: 12, totalPages: 0 });
+        }
         const { searchParams } = new URL(request.url);
 
         const filters: ProductFilters = {
@@ -114,6 +117,9 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
     try {
         const supabase = await createClient();
+        if (!supabase) {
+            return NextResponse.json({ error: 'Supabase service is unconfigured in development.' }, { status: 503 });
+        }
 
         // Verify auth + admin role
         const {

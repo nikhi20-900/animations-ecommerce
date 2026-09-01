@@ -32,6 +32,12 @@ export default function AuthForm({ mode }: AuthFormProps) {
         setMessage(null);
         setIsLoading(true);
 
+        if (!supabase) {
+            setError('Authentication service is disabled during this UI/UX development phase.');
+            setIsLoading(false);
+            return;
+        }
+
         try {
             if (mode === 'register') {
                 const { error: signUpError } = await supabase.auth.signUp({
@@ -67,6 +73,12 @@ export default function AuthForm({ mode }: AuthFormProps) {
 
     const handleGoogleAuth = async () => {
         setError(null);
+
+        if (!supabase) {
+            setError('Authentication service is disabled during this UI/UX development phase.');
+            return;
+        }
+
         const { error: oauthError } = await supabase.auth.signInWithOAuth({
             provider: 'google',
             options: {

@@ -10,6 +10,9 @@ export async function GET(_request: NextRequest, { params }: RouteParams) {
     try {
         const { id } = await params;
         const supabase = await createClient();
+        if (!supabase) {
+            return NextResponse.json({ error: 'Supabase service is unconfigured in development.' }, { status: 503 });
+        }
 
         const {
             data: { user },

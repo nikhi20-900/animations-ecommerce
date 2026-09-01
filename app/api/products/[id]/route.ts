@@ -13,6 +13,9 @@ export async function GET(_request: NextRequest, { params }: RouteParams) {
     try {
         const { id } = await params;
         const supabase = await createClient();
+        if (!supabase) {
+            return NextResponse.json({ error: 'Supabase service is unconfigured in development.' }, { status: 503 });
+        }
 
         const { data, error } = await supabase
             .from('products')
@@ -35,6 +38,9 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
     try {
         const { id } = await params;
         const supabase = await createClient();
+        if (!supabase) {
+            return NextResponse.json({ error: 'Supabase service is unconfigured in development.' }, { status: 503 });
+        }
 
         // Verify admin
         const {
@@ -97,6 +103,9 @@ export async function DELETE(_request: NextRequest, { params }: RouteParams) {
     try {
         const { id } = await params;
         const supabase = await createClient();
+        if (!supabase) {
+            return NextResponse.json({ error: 'Supabase service is unconfigured in development.' }, { status: 503 });
+        }
 
         // Verify admin
         const {

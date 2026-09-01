@@ -36,6 +36,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const fetchProfile = useCallback(
         async (userId: string) => {
+            if (!supabase) return;
+
             const { data } = await supabase
                 .from('profiles')
                 .select('*')
@@ -47,12 +49,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     );
 
     const refreshProfile = useCallback(async () => {
-        if (user) {
+        if (user && supabase) {
             await fetchProfile(user.id);
         }
-    }, [user, fetchProfile]);
+    }, [user, supabase, fetchProfile]);
 
     useEffect(() => {
+        /**
+         * NOTE FOR DEVELOPMENT:
+         * If Supabase credentials are not configured, skip auth checks and mark loading as false.
+         * Supplying valid NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY
+         * will automatically restore real user session checking and profile loading.
+         */
+        if (!supabase) {
+            setIsLoading(false);
+            return;
+        }
+
         // Get initial session
         const initAuth = async () => {
             const {
@@ -93,7 +106,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }, [supabase, fetchProfile]);
 
     const signOut = useCallback(async () => {
-        await supabase.auth.signOut();
+        if (supabase) {
+            await supabase.auth.signOut();
+        }
         setUser(null);
         setProfile(null);
         setSession(null);

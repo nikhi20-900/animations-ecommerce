@@ -21,6 +21,9 @@ export async function PATCH(request: NextRequest, { params }: RouteParams) {
     try {
         const { id } = await params;
         const supabase = await createClient();
+        if (!supabase) {
+            return NextResponse.json({ error: 'Supabase service is unconfigured in development.' }, { status: 503 });
+        }
 
         // Verify admin
         const {

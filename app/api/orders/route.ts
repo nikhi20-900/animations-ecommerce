@@ -7,6 +7,9 @@ import { createClient } from '@/lib/supabase/server';
 export async function GET() {
     try {
         const supabase = await createClient();
+        if (!supabase) {
+            return NextResponse.json({ data: [] });
+        }
 
         const {
             data: { user },
@@ -28,6 +31,7 @@ export async function GET() {
             .select('*, order_items(*, products(id, name, slug, images, price))')
             .order('created_at', { ascending: false });
 
+        // Non-admin users only see their own orders
         if (!profile || profile.role !== 'admin') {
             query = query.eq('user_id', user.id);
         }
@@ -47,6 +51,9 @@ export async function GET() {
 export async function POST(request: NextRequest) {
     try {
         const supabase = await createClient();
+        if (!supabase) {
+            return NextResponse.json({ error: 'Supabase service is unconfigured in development.' }, { status: 503 });
+        }
 
         const {
             data: { user },

@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import CinematicProduct from '@/components/home/CinematicProduct';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,22 +16,22 @@ const stats = [
 
 export default function ScrollStory() {
     const sectionRef = useRef<HTMLDivElement>(null);
-    const shoeRef = useRef<HTMLDivElement>(null);
     const line1Ref = useRef<HTMLParagraphElement>(null);
     const line2Ref = useRef<HTMLParagraphElement>(null);
     const statsRef = useRef<HTMLDivElement>(null);
+    const shouldReduceMotion = useReducedMotion();
 
     const { scrollYProgress } = useScroll({
         target: sectionRef,
         offset: ["start end", "end start"],
     });
 
-    const scaleShoe = useTransform(scrollYProgress, [0.1, 0.6], [0.85, 1.08]);
-    const opacity = useTransform(scrollYProgress, [0.05, 0.2, 0.8, 0.95], [0, 1, 1, 0]);
+    const scaleShoe = useTransform(scrollYProgress, [0.1, 0.55, 0.85, 1], [0.88, 1.06, 1.0, 0.92]);
+    const opacity = useTransform(scrollYProgress, [0.05, 0.2, 0.85, 0.98], [0, 1, 1, 0]);
 
     useEffect(() => {
         const ctx = gsap.context(() => {
-            // Fade-in text lines with scroll trigger
+            // Fade-in text lines with scrubbed scroll trigger
             if (line1Ref.current) {
                 gsap.fromTo(line1Ref.current,
                     { opacity: 0, y: 40 },
@@ -80,8 +81,9 @@ export default function ScrollStory() {
     return (
         <motion.section
             ref={sectionRef}
-            style={{ opacity }}
-            className="relative py-32 md:py-48 bg-background overflow-hidden"
+            style={shouldReduceMotion ? undefined : { opacity }}
+            className="relative py-28 md:py-44 bg-background overflow-hidden"
+            id="features"
         >
             {/* Minimal grid lines (Apple-style) */}
             <div className="absolute inset-0 pointer-events-none">
@@ -91,42 +93,36 @@ export default function ScrollStory() {
 
             <div className="max-w-7xl mx-auto px-6">
                 {/* Top label */}
-                <p className="text-center text-[11px] uppercase tracking-[0.35em] text-text/30 mb-20 md:mb-28">
+                <p className="text-center text-[11px] uppercase tracking-[0.35em] text-text/30 mb-16 md:mb-24">
                     The Science of Speed
                 </p>
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
 
-                    {/* ── Left: Shoe Visual ── */}
-                    <div className="flex items-center justify-center order-2 lg:order-1">
+                    {/* ── Left: 2.5D Product Visual with Scrubbed Orbit ── */}
+                    <div className="flex items-center justify-center order-2 lg:order-1 min-h-[380px] sm:min-h-[460px] lg:min-h-[520px] w-full">
                         <motion.div
-                            ref={shoeRef}
-                            style={{ scale: scaleShoe }}
-                            className="relative w-full max-w-md aspect-square"
+                            style={shouldReduceMotion ? undefined : { scale: scaleShoe }}
+                            className="relative w-full h-[380px] sm:h-[460px] lg:h-[520px] flex items-center justify-center"
                         >
-                            {/* Orbital rings */}
-                            <div className="absolute inset-0 flex items-center justify-center">
+                            {/* Orbital ambient lighting */}
+                            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                                 <div className="w-[85%] h-[85%] rounded-full border border-primary/8 animate-spin-slow" />
-                            </div>
-                            <div className="absolute inset-0 flex items-center justify-center">
                                 <div className="w-[65%] h-[65%] rounded-full border border-dashed border-white/5" style={{ animation: "spin-slow 30s linear infinite reverse" }} />
+                                <div className="absolute inset-[18%] rounded-full bg-primary/5 blur-3xl" />
                             </div>
 
-                            {/* Glow pulse */}
-                            <div className="absolute inset-[15%] rounded-full bg-primary/5 blur-2xl animate-aurora-pulse" />
-
-                            {/* Shoe image */}
-                            <motion.img
-                                animate={{ y: [-6, 6, -6], rotateZ: [-1, 1, -1] }}
-                                transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-                                src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=800&auto=format&fit=crop"
-                                alt="LUMEN X1 sole technology"
-                                className="relative z-10 w-full h-full object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.5)] -rotate-12"
+                            {/* 2.5D Cinematic Product Component */}
+                            <CinematicProduct
+                                className="w-full h-full relative z-10"
+                                interactive={!shouldReduceMotion}
+                                showMetadata={false}
+                                initialRotation={-12}
                             />
                         </motion.div>
                     </div>
 
-                    {/* ── Right: Copy ── */}
+                    {/* ── Right: Narrative & Stats ── */}
                     <div className="order-1 lg:order-2 text-center lg:text-left">
                         <p
                             ref={line1Ref}
@@ -137,28 +133,29 @@ export default function ScrollStory() {
                         </p>
                         <p
                             ref={line2Ref}
-                            className="text-display-lg font-black text-gradient-orange tracking-tightest leading-[0.95] mb-10 md:mb-14"
+                            className="text-display-lg font-black text-gradient-orange tracking-tightest leading-[0.95] mb-8 md:mb-12"
                             style={{ opacity: 0 }}
                         >
                             Foam.
                         </p>
-                        <p className="text-text/50 text-[16px] md:text-[18px] font-light leading-relaxed max-w-md mx-auto lg:mx-0 mb-14">
+                        <p className="text-text/60 text-[15px] md:text-[17px] font-normal leading-relaxed max-w-md mx-auto lg:mx-0 mb-10 md:mb-12">
                             Our proprietary nitrogen-infused midsole delivers maximum energy return at a fraction of the weight — every stride propels you further.
                         </p>
 
                         {/* Stats row */}
-                        <div ref={statsRef} className="flex items-center justify-center lg:justify-start gap-10 md:gap-14">
+                        <div ref={statsRef} className="flex items-center justify-center lg:justify-start gap-8 md:gap-14">
                             {stats.map((stat) => (
                                 <div key={stat.label} className="text-center lg:text-left" style={{ opacity: 0 }}>
                                     <p className="text-3xl md:text-4xl font-black text-text tracking-tight">
                                         {stat.value}
-                                        <span className="text-primary text-2xl">{stat.unit}</span>
+                                        <span className="text-primary text-2xl font-bold">{stat.unit}</span>
                                     </p>
-                                    <p className="text-[11px] uppercase tracking-widest text-text/40 mt-1">{stat.label}</p>
+                                    <p className="text-[10px] uppercase tracking-wider text-text/40 mt-1">{stat.label}</p>
                                 </div>
                             ))}
                         </div>
                     </div>
+
                 </div>
             </div>
         </motion.section>

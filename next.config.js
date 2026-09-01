@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    transpilePackages: ['framer-motion'],
     images: {
         remotePatterns: [
             {
@@ -15,4 +16,3 @@ const nextConfig = {
 };
 
 module.exports = nextConfig;
-
